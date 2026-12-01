@@ -1,334 +1,163 @@
-# \# DN / CCE Agent for Grid2Op
+# DN/CCE Agent for Grid2Op
 
-# 
+Research implementation — Version 0.4
 
-# A research implementation of a DN/CCE agent for power-system control in the Grid2Op environment.
+## Overview
 
-# 
+The DN/CCE Agent is a research implementation of the DN model (Duality–Nonequilibrium model) and the Combinatorial Compression Engine (CCE) for decision-making in large-scale power systems.
 
-# This repository contains a compact controller that uses the DN model (Duality–Nonequilibrium model) and CCE (Combinatorial Compression Engine) to evaluate the state of a power system, construct a limited set of admissible control candidates, and select an action based on predicted system states.
+The agent is designed for the Grid2Op framework and has been evaluated using the L2RPN IDF 2023 benchmark.
 
-# 
+The approach evaluates the current state of the power system through structural indicators and searches for control actions within a compressed candidate space.
 
-# The current version of the agent is \*\*DN/CCE v0.4\*\*.
+The current implementation combines three physical control channels:
 
-# 
+- Energy storage control
+- Generator redispatch
+- Network topology reconfiguration (set_bus)
 
-# \## General Idea
+Candidate actions are evaluated using a common structural objective function.
 
-# 
+## Structural Risk Function
 
-# The space of possible control actions in a power system can be very large. The DN/CCE agent does not attempt to exhaustively search the entire action space.
+The controller evaluates candidate actions using the structural risk function:
 
-# 
+Ŝ = ΔN · (1 + γΔD)
 
-# Instead, at each step it:
+where:
 
-# 
+- ΔN characterizes external system stress.
+- ΔD characterizes internal structural heterogeneity.
+- γ is a weighting coefficient.
 
-# 1\. evaluates the current state of the power system;
+The controller evaluates predicted system states to select control actions.
 
-# 2\. computes the composite indicators ΔN and ΔD;
+## Controller Architecture
 
-# 3\. constructs a limited set of admissible control candidates;
+The controller consists of four major stages:
 
-# 4\. simulates the consequences of the selected candidates;
+1. State evaluation — transformation of the current observation into structural indicators.
 
-# 5\. compares the resulting states;
+2. Candidate generation — construction of possible control actions using storage, redispatch and topology control.
 
-# 6\. selects the most appropriate action or retains Do Nothing.
+3. Combinatorial Compression Engine (CCE) — construction of a compact candidate set and evaluation through forward simulation.
 
-# 
+4. Candidate selection — selection of an action based on predicted structural risk and operational constraints.
 
-# The current implementation uses three physical control channels:
+## Repository Structure
 
-# 
+    dn-cce-agent/
+    ├── examples/
+    │   └── run_idf2023.py
+    ├── submission/
+    │   ├── __init__.py
+    │   ├── dn_controller.py
+    │   └── my_agent.py
+    ├── requirements.txt
+    └── README.md
 
-# \- energy storage control;
+## Installation
 
-# \- generator redispatch;
+Clone the repository:
 
-# \- network topology modification (`set\_bus`).
+```bash
+git clone https://github.com/Zhenis-ref/dn-cce-agent.git
+cd dn-cce-agent
+```
 
-# 
+Install the required dependencies:
 
-# No special rules for specific transmission lines or substations are used.
+```bash
+pip install -r requirements.txt
+```
 
-# 
+## Running the Example
 
-# \## ΔN and ΔD
+```bash
+python examples/run_idf2023.py
+```
 
-# 
+The reference experiment was conducted using:
 
-# In this implementation:
+- Python 3.12.3
+- NumPy 1.26.4
+- Grid2Op 1.12.5
+- PandaPower 3.4.0
 
-# 
+## Reference Experiment
 
-# \- \*\*ΔN\*\* is used as a composite measure of external system stress;
+Environment: L2RPN IDF 2023
 
-# \- \*\*ΔD\*\* is used as a composite measure of internal structural heterogeneity of the system state.
+The benchmark represents a power system containing:
 
-# 
+- 118 substations
+- 186 transmission lines
+- 62 generators
+- 99 loads
+- 7 energy storage units
 
-# These indicators are used by the controller for comparative evaluation of the current and predicted states.
+Experimental configuration:
 
-# 
+- Chronic: 0
+- Random seed: 20260626
+- Evaluation horizon: 300 steps
 
-# This repository is primarily intended to demonstrate and reproduce a specific DN/CCE implementation in Grid2Op rather than to provide a complete presentation of the general DN model.
+| Metric | Result |
+|---|---:|
+| Do Nothing baseline | 9 steps |
+| DN/CCE Agent | 300 steps |
+| Agent decisions | 300 |
+| Evaluated candidates | 5,400 |
+| Executed control actions | 57 |
+| Storage actions | 31 |
+| Redispatch actions | 15 |
+| Topology actions | 11 |
 
-# 
+The DN/CCE Agent completed the full 300-step evaluation horizon in the reference scenario.
 
-# \## CCE
+These results were obtained using the original v0.4 implementation in a specific benchmark scenario. They do not constitute independent validation or demonstrate general performance across all power system operating conditions.
 
-# 
+Independent testing and comparative evaluation are encouraged.
 
-# CCE is used to limit the computational search.
+## Research and Industrial Applications
 
-# 
+This repository is intended to facilitate scientific research, experimental evaluation and independent validation of the DN/CCE approach.
 
-# Instead of exhaustively searching the action space, the controller constructs a compact candidate set from the available control channels and performs a predictive evaluation of each candidate.
+Research and experimental evaluation by universities, research institutions and industrial organizations are encouraged, subject to the repository license.
 
-# 
+Industrial deployment and commercial exploitation require a separate written licensing agreement with the rights holder.
 
-# For the current version:
+## Intellectual Property
 
-# 
+The DN/CCE technology is the subject of international patent applications.
 
-# ```text
+Published international patent application:
 
-# H1 = 1
+- WO2026155638
 
-# H12 = 12
+Publication of this research implementation does not constitute a general waiver of intellectual property rights.
 
-# CCE\_BUDGET = 18
+Please refer to the LICENSE, NOTICE.md and PATENT_NOTICE.md files for the applicable terms.
 
-# ```
+## Author
 
-# 
+Zhengis Tileubay
 
-# Thus, only a limited number of control candidates are considered at each decision step.
+Developer of the DN model and the Combinatorial Compression Engine (CCE).
 
-# 
+## Acknowledgements
 
-# \## Repository Structure
+Thanks to Benjamin Donnot for his feedback and assistance with presenting the DN/CCE Agent to the Grid2Op community.
 
-# 
+## Related Projects
 
-# ```text
+- [Grid2Op](https://github.com/Grid2op/grid2op)
+- [DN-Controller-Grid2Op](https://github.com/Zhenis-ref/DN-Controller-Grid2Op)
 
-# dn-cce-agent/
+## Contact
 
-# ├── README.md
+For research collaboration, independent evaluation and commercial licensing inquiries, please contact the author through the GitHub profile:
 
-# ├── requirements.txt
+https://github.com/Zhenis-ref
 
-# ├── examples/
-
-# │   └── run\_idf2023.py
-
-# └── submission/
-
-# &#x20;   ├── \_\_init\_\_.py
-
-# &#x20;   ├── dn\_controller.py
-
-# &#x20;   └── my\_agent.py
-
-# ```
-
-# 
-
-# `dn\_controller.py` contains the main DN/CCE controller logic.
-
-# 
-
-# `my\_agent.py` implements the Grid2Op agent interface.
-
-# 
-
-# `\_\_init\_\_.py` provides the agent creation function.
-
-# 
-
-# `examples/run\_idf2023.py` provides a reproducible reference experiment.
-
-# 
-
-# \## Reference Experiment
-
-# 
-
-# DN/CCE v0.4 was tested on a fixed deterministic `l2rpn\_idf\_2023` scenario.
-
-# 
-
-# Reference experiment parameters:
-
-# 
-
-# ```text
-
-# Environment: l2rpn\_idf\_2023
-
-# Chronic ID:  0
-
-# Fixed seed:  20260626
-
-# Horizon:     300 steps
-
-# ```
-
-# 
-
-# The baseline is \*\*Do Nothing\*\* under the same scenario and the same experimental parameters.
-
-# 
-
-# \### Result
-
-# 
-
-# | Metric | Do Nothing | DN/CCE v0.4 |
-
-# |---|---:|---:|
-
-# | Steps survived | 9 | 300 |
-
-# | Experiment horizon | 300 | 300 |
-
-# | Peak rho | — | 1.200641 |
-
-# | Steps with rho > 1.0 | — | 7 |
-
-# 
-
-# Additional DN/CCE v0.4 statistics:
-
-# 
-
-# ```text
-
-# DN actions:           57
-
-# DN decisions:         300
-
-# Candidates checked:   5400
-
-# Accepted candidates:  189
-
-# 
-
-# Action kinds:
-
-# storage:       31
-
-# redispatch:    15
-
-# topology:      11
-
-# do\_nothing:   243
-
-# ```
-
-# 
-
-# In this fixed scenario, the Do Nothing baseline terminated after 9 steps, while DN/CCE v0.4 completed the full 300-step experiment horizon.
-
-# 
-
-# The experiment was subsequently reproduced using the original v0.4 implementation with the same environment, chronic, seed, and horizon. The reproduced results matched the original reference run.
-
-# 
-
-# This result applies specifically to the fixed scenario described above and should not be interpreted as a universal performance estimate for DN/CCE across all Grid2Op environments, scenarios, or operating conditions.
-
-# 
-
-# \## Usage
-
-# 
-
-# The agent follows the standard Grid2Op interface:
-
-# 
-
-# ```python
-
-# from submission import make\_agent
-
-# 
-
-# agent = make\_agent(env, ".")
-
-# ```
-
-# 
-
-# To run the reference experiment from the repository root:
-
-# 
-
-# ```bash
-
-# python3 examples/run\_idf2023.py
-
-# ```
-
-# 
-
-# The full reference experiment can take substantial time because DN/CCE evaluates multiple candidate actions using predictive simulation.
-
-# 
-
-# \## Requirements
-
-# 
-
-# The reproduced reference run used:
-
-# 
-
-# ```text
-
-# Python 3.12.3
-
-# Grid2Op 1.12.5
-
-# PandaPower 3.4.0
-
-# NumPy 1.26.4
-
-# ```
-
-# 
-
-# Required Python packages are listed in `requirements.txt`.
-
-# 
-
-# \## Status
-
-# 
-
-# This project is a research implementation.
-
-# 
-
-# It is not intended for direct control of a real-world power system and is not an industrial power-system control product.
-
-# 
-
-# The purpose of this repository is to provide a compact DN/CCE agent implementation for Grid2Op, enable reproduction of the reference experiment, and provide a basis for further independent testing on other scenarios.
-
-# 
-
-# \## Author
-
-# 
-
-# Zhengis Tileubay
-
-# 
-
-# 2026
-
+Copyright © 2026 Zhengis Tileubay.
