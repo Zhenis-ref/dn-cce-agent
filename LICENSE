@@ -1,0 +1,87 @@
+DN/CCE Research and Evaluation License
+
+Version 1.0
+
+Copyright (c) 2026 Zhengis Tileubay.
+All rights reserved.
+
+1. Permitted Use
+
+Permission is granted, free of charge, to individuals,
+academic institutions, research organizations and
+commercial organizations to use, reproduce and modify
+this software solely for the purposes of:
+
+- Scientific research;
+- Academic and educational activities;
+- Experimental testing and evaluation;
+- Benchmarking and comparative analysis;
+- Independent verification of experimental results.
+
+Commercial organizations may conduct internal research
+and evaluation without a separate commercial license,
+provided that such activities do not constitute
+commercial exploitation or operational deployment.
+
+2. Restricted Use
+
+Without a separate written licensing agreement with
+the rights holder, the following activities are not
+permitted:
+
+- Commercial exploitation of the software;
+- Industrial or production deployment;
+- Operational use in real-world control systems;
+- Integration into commercial products or services;
+- Sale, sublicensing or redistribution of the software
+  or its modified versions.
+
+3. Intellectual Property and Patent Rights
+
+All intellectual property rights not expressly granted
+under this license remain reserved by their respective
+rights holders.
+
+To the extent that the licensor controls relevant patent
+rights, permission under those rights is limited to the
+research and evaluation activities expressly permitted
+by Section 1.
+
+No patent license is granted for commercial exploitation,
+industrial deployment or other restricted activities.
+
+See PATENT_NOTICE.md for additional information.
+
+4. Copyright and Attribution
+
+All permitted copies and modifications must retain the
+original copyright notice, this license and the
+associated intellectual property notices.
+
+5. Third-Party Software
+
+Third-party software and dependencies remain subject
+to their respective licenses.
+
+This license does not modify or supersede the licensing
+terms of Grid2Op or other third-party components.
+
+6. Disclaimer of Warranty and Liability
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY
+OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+
+TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE AUTHOR
+SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+7. Licensing Inquiries
+
+For commercial licensing, industrial deployment and
+research collaboration, please contact:
+
+Zhengis Tileubay
+
+GitHub: https://github.com/Zhenis-ref
